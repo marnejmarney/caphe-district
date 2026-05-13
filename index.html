@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cà Phê District HK — Vietnamese Café & Restaurant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg:#0f0b06; --bg2:#1c150b; --bg3:#281d0f;
+      --gold:#c9a96e; --gold-lt:#e2c98a; --cream:#f4ead8;
+      --muted:#9a8870; --green:#5a7a5a; --red:#c94f3a;
+      --border:rgba(201,169,110,.18);
+    }
+    html { scroll-behavior: smooth; }
+    body { background:var(--bg); color:var(--cream); font-family:'Inter',sans-serif; font-weight:300; line-height:1.7; }
+
+    /* NAV */
+    nav {
+      position:fixed; top:0; left:0; right:0; z-index:100;
+      display:grid; grid-template-columns:1fr auto 1fr; align-items:center;
+      padding:1.2rem 3rem;
+      background:linear-gradient(to bottom,rgba(15,11,6,.96),transparent);
+      backdrop-filter:blur(6px);
+    }
+    .nav-logo { font-family:'Playfair Display',serif; font-size:1.2rem; color:var(--gold); letter-spacing:.04em; text-decoration:none; cursor:pointer; }
+    .nav-center { display:flex; justify-content:center; }
+    .lang-switcher { display:flex; border:1px solid var(--border); border-radius:2rem; overflow:hidden; }
+    .lang-btn { padding:.35rem .9rem; background:transparent; border:none; font-size:.78rem; font-weight:500; letter-spacing:.06em; cursor:pointer; color:var(--muted); transition:all .2s; display:flex; align-items:center; gap:.4rem; }
+    .lang-btn.active { background:var(--gold); color:#1a1208; }
+    .lang-btn:not(.active):hover { color:var(--cream); }
+    .nav-links { display:flex; gap:2rem; list-style:none; justify-content:flex-end; }
+    .nav-links a { color:var(--cream); opacity:.7; text-decoration:none; font-size:.8rem; letter-spacing:.1em; text-transform:uppercase; transition:opacity .2s,color .2s; cursor:pointer; }
+    .nav-links a:hover { opacity:1; color:var(--gold); }
+
+    /* HERO */
+    #hero { min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:2rem; position:relative; overflow:hidden; background:linear-gradient(160deg,#0f0b06 0%,#1a1008 50%,#0f0b06 100%); }
+    .hero-bg-art { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+    .hero-bg-art svg { position:absolute; opacity:.13; }
+    .hero-bg-art svg.tl { top:-60px; left:-60px; width:420px; }
+    .hero-bg-art svg.tr { top:-40px; right:-80px; width:380px; transform:scaleX(-1); }
+    .hero-bg-art svg.bl { bottom:-60px; left:-40px; width:320px; transform:scaleY(-1); }
+    .hero-bg-art svg.br { bottom:-40px; right:-60px; width:360px; transform:scale(-1,-1); }
+    .hero-bg-art svg.center-glow { left:50%; top:50%; transform:translate(-50%,-50%); width:700px; opacity:.06; }
+    .petal { position:absolute; border-radius:50% 0 50% 0; background:var(--gold); opacity:0; animation:floatpetal linear infinite; pointer-events:none; }
+    @keyframes floatpetal { 0%{opacity:0;transform:translateY(0) rotate(0deg)} 10%{opacity:.15} 90%{opacity:.08} 100%{opacity:0;transform:translateY(-110vh) rotate(720deg)} }
+    .hero-radial { position:absolute; inset:0; background:radial-gradient(ellipse 70% 55% at 50% 65%,rgba(180,120,40,.22) 0%,transparent 70%); pointer-events:none; z-index:0; }
+    .hero-content { position:relative; z-index:2; }
+    .hero-tag { font-size:.72rem; letter-spacing:.25em; text-transform:uppercase; color:var(--gold); margin-bottom:1.5rem; border:1px solid var(--border); padding:.4rem 1.2rem; border-radius:2rem; display:inline-block; }
+    .hero-title { font-family:'Playfair Display',serif; font-size:clamp(3rem,8vw,7rem); font-weight:700; line-height:1.05; color:var(--cream); margin-bottom:.5rem; }
+    .hero-title em { color:var(--gold); font-style:italic; }
+    .hero-sub { font-size:clamp(.95rem,2vw,1.2rem); color:var(--muted); margin-bottom:2.5rem; font-weight:300; letter-spacing:.05em; }
+    .hero-badges { display:flex; gap:1.5rem; justify-content:center; flex-wrap:wrap; margin-bottom:3rem; }
+    .badge { font-size:.8rem; color:var(--cream); opacity:.7; display:flex; align-items:center; gap:.5rem; }
+    .badge-dot { width:5px; height:5px; border-radius:50%; background:var(--gold); }
+    .hero-cta { display:inline-flex; gap:1rem; flex-wrap:wrap; justify-content:center; }
+    .btn { padding:.85rem 2.2rem; border-radius:3px; font-size:.85rem; font-weight:500; letter-spacing:.1em; text-transform:uppercase; text-decoration:none; transition:all .25s; cursor:pointer; border:none; display:inline-block; }
+    .btn-gold { background:var(--gold); color:#1a1208; }
+    .btn-gold:hover { background:var(--gold-lt); transform:translateY(-1px); }
+    .btn-outline { background:transparent; color:var(--cream); border:1px solid var(--border); }
+    .btn-outline:hover { border-color:var(--gold); color:var(--gold); }
+    .scroll-hint { position:absolute; bottom:2.5rem; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:.5rem; color:var(--muted); font-size:.75rem; letter-spacing:.1em; z-index:2; pointer-events:none; }
+    .scroll-line { width:1px; height:40px; background:linear-gradient(to bottom,var(--gold),transparent); animation:scrollpulse 2s ease-in-out infinite; }
+    @keyframes scrollpulse { 0%,100%{opacity:.3} 50%{opacity:1} }
+
+    /* SECTIONS */
+    section { padding:7rem 2rem; }
+    .container { max-width:1100px; margin:0 auto; }
+    .section-label { font-size:.72rem; letter-spacing:.3em; text-transform:uppercase; color:var(--gold); margin-bottom:1rem; }
+    .section-title { font-family:'Playfair Display',serif; font-size:clamp(2rem,4vw,3rem); line-height:1.2; color:var(--cream); margin-bottom:1.5rem; }
+    .section-title em { color:var(--gold); font-style:italic; }
+    .divider { width:50px; height:1px; background:var(--gold); margin-bottom:2rem; }
+
+    /* ABOUT */
+    #about { background:var(--bg2); }
+    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:center; }
+    .about-text p { color:var(--muted); margin-bottom:1.2rem; font-size:.95rem; }
+    .about-stats { display:grid; grid-template-columns:1fr 1fr; gap:2rem; margin-top:2.5rem; }
+    .stat { border-left:1px solid var(--border); padding-left:1.2rem; }
+    .stat-number { font-family:'Playfair Display',serif; font-size:2.2rem; color:var(--gold); display:block; }
+    .stat-label { font-size:.75rem; color:var(--muted); letter-spacing:.1em; text-transform:uppercase; }
+    .about-visual { display:grid; gap:1rem; }
+    .about-card { background:var(--bg3); border:1px solid var(--border); border-radius:4px; padding:2rem; }
+    .about-card-icon { font-size:2rem; margin-bottom:1rem; }
+    .about-card h4 { font-family:'Playfair Display',serif; color:var(--cream); margin-bottom:.5rem; font-size:1.1rem; }
+    .about-card p { color:var(--muted); font-size:.85rem; }
+
+    /* MENU */
+    #menu { background:var(--bg); }
+    .menu-tabs { display:flex; gap:.5rem; flex-wrap:wrap; margin-bottom:3.5rem; border-bottom:1px solid var(--border); }
+    .tab-btn { padding:.7rem 1.5rem; background:transparent; border:none; border-bottom:2px solid transparent; color:var(--muted); font-family:'Inter',sans-serif; font-size:.82rem; font-weight:500; letter-spacing:.08em; text-transform:uppercase; cursor:pointer; transition:all .2s; margin-bottom:-1px; }
+    .tab-btn:hover { color:var(--cream); }
+    .tab-btn.active { color:var(--gold); border-bottom-color:var(--gold); }
+    .tab-panel { display:none; }
+    .tab-panel.active { display:block; }
+    .menu-category { margin-bottom:3.5rem; }
+    .menu-category-title { font-family:'Playfair Display',serif; font-size:1.4rem; color:var(--gold); margin-bottom:.5rem; padding-bottom:.75rem; border-bottom:1px solid var(--border); }
+    .menu-category-note { font-size:.78rem; color:var(--muted); margin-bottom:1.5rem; font-style:italic; }
+    .menu-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:1px; background:var(--border); border:1px solid var(--border); border-radius:4px; overflow:hidden; }
+    .menu-item { background:var(--bg2); padding:1.3rem 1.5rem; display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; transition:background .2s; }
+    .menu-item:hover { background:var(--bg3); }
+    .menu-item-info { flex:1; }
+    .menu-item-name { font-weight:500; color:var(--cream); font-size:.95rem; margin-bottom:.2rem; display:flex; align-items:center; gap:.4rem; }
+    .menu-item-desc { color:var(--muted); font-size:.8rem; line-height:1.5; }
+    .menu-item-price { font-family:'Playfair Display',serif; color:var(--gold); font-size:1.05rem; white-space:nowrap; flex-shrink:0; }
+    .tag-vegan { color:#4a9a6a; font-size:.75rem; }
+    .menu-sub-title { font-size:.75rem; font-weight:500; letter-spacing:.15em; text-transform:uppercase; color:var(--muted); margin:2rem 0 1rem; padding-left:.5rem; }
+
+    /* ATMOSPHERE */
+    #atmosphere { background:var(--bg2); }
+    .atm-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; }
+    .atm-card { background:var(--bg3); border:1px solid var(--border); border-radius:4px; padding:2.5rem 2rem; text-align:center; }
+    .atm-icon { font-size:2.5rem; margin-bottom:1rem; }
+    .atm-card h4 { font-family:'Playfair Display',serif; color:var(--cream); font-size:1.15rem; margin-bottom:.6rem; }
+    .atm-card p { color:var(--muted); font-size:.85rem; }
+
+    /* INFO */
+    #info { background:var(--bg); }
+    .info-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:start; }
+    .hours-list { list-style:none; }
+    .hours-list li { display:flex; justify-content:space-between; padding:.8rem 0; border-bottom:1px solid var(--border); font-size:.9rem; }
+    .hours-list li:last-child { border-bottom:none; }
+    .hours-day { color:var(--muted); }
+    .hours-time { color:var(--cream); font-weight:500; }
+    .hours-closed { color:var(--red) !important; }
+    .info-detail { display:flex; align-items:flex-start; gap:1rem; margin-bottom:1.8rem; }
+    .info-icon { width:40px; height:40px; border:1px solid var(--border); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1rem; flex-shrink:0; }
+    .info-detail-text { font-size:.9rem; color:var(--muted); }
+    .info-detail-text strong { color:var(--cream); display:block; margin-bottom:.15rem; }
+    .social-links { display:flex; gap:1rem; margin-top:2rem; flex-wrap:wrap; }
+    .social-link { padding:.6rem 1.2rem; border:1px solid var(--border); border-radius:3px; color:var(--muted); font-size:.8rem; text-decoration:none; letter-spacing:.05em; transition:all .2s; }
+    .social-link:hover { border-color:var(--gold); color:var(--gold); }
+    .map-box { background:var(--bg3); border:1px solid var(--border); border-radius:4px; height:280px; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:1rem; color:var(--muted); margin-top:2rem; }
+    .map-box a { color:var(--gold); text-decoration:none; font-size:.85rem; border-bottom:1px solid var(--border); padding-bottom:.2rem; }
+
+    /* FOOTER */
+    footer { background:var(--bg2); border-top:1px solid var(--border); padding:3rem 2rem; text-align:center; }
+    .footer-logo { font-family:'Playfair Display',serif; font-size:1.5rem; color:var(--gold); margin-bottom:.5rem; }
+    .footer-sub { color:var(--muted); font-size:.8rem; margin-bottom:2rem; }
+    .footer-links { display:flex; gap:2rem; justify-content:center; flex-wrap:wrap; margin-bottom:2rem; }
+    .footer-links a { color:var(--muted); text-decoration:none; font-size:.8rem; letter-spacing:.08em; text-transform:uppercase; transition:color .2s; cursor:pointer; }
+    .footer-links a:hover { color:var(--gold); }
+    .footer-copy { color:var(--muted); font-size:.75rem; opacity:.5; }
+
+    /* RESPONSIVE */
+    @media (max-width:768px) {
+      nav { grid-template-columns:1fr auto; padding:1rem 1.5rem; }
+      .nav-links { display:none; }
+      .about-grid, .info-grid { grid-template-columns:1fr; gap:3rem; }
+      .atm-grid { grid-template-columns:1fr; }
+      section { padding:5rem 1.2rem; }
+    }
+
+    /* LANG */
+    [data-lang] { display:none; }
+    .lang-en [data-lang="en"] { display:revert; }
+    .lang-cs [data-lang="cs"] { display:revert; }
+  </style>
+</head>
+<body class="lang-en">
+
+<nav>
+  <a class="nav-logo" onclick="goTo('hero')">Cà Phê District</a>
+  <div class="nav-center">
+    <div class="lang-switcher">
+      <button class="lang-btn active" onclick="setLang('en',this)">🇬🇧 EN</button>
+      <button class="lang-btn" onclick="setLang('cs',this)">🇨🇿 CZ</button>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a onclick="goTo('about')"><span data-lang="en">About</span><span data-lang="cs">O nás</span></a></li>
+    <li><a onclick="goTo('menu')">Menu</a></li>
+    <li><a onclick="goTo('atmosphere')"><span data-lang="en">Atmosphere</span><span data-lang="cs">Atmosféra</span></a></li>
+    <li><a onclick="goTo('info')"><span data-lang="en">Visit Us</span><span data-lang="cs">Najdi nás</span></a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="hero-bg-art">
+    <svg class="tl" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="#c9a96e" stroke-width="1">
+        <path d="M20 380 Q80 300 120 200 Q150 120 180 60" stroke-width="1.5"/>
+        <path d="M120 200 Q90 180 60 160"/><path d="M150 140 Q130 120 100 110"/>
+        <ellipse cx="180" cy="58" rx="18" ry="30" transform="rotate(-10 180 58)"/>
+        <ellipse cx="180" cy="58" rx="12" ry="24" transform="rotate(10 180 58)"/>
+        <ellipse cx="180" cy="58" rx="18" ry="28" transform="rotate(25 180 58)"/>
+        <ellipse cx="180" cy="58" rx="18" ry="28" transform="rotate(-25 180 58)"/>
+        <ellipse cx="60" cy="158" rx="12" ry="20" transform="rotate(-20 60 158)"/>
+        <ellipse cx="60" cy="158" rx="12" ry="18" transform="rotate(35 60 158)"/>
+        <path d="M120 200 Q160 230 140 270"/>
+        <ellipse cx="80" cy="300" rx="30" ry="15" transform="rotate(-30 80 300)"/>
+        <ellipse cx="140" cy="270" rx="28" ry="14" transform="rotate(20 140 270)"/>
+        <line x1="30" y1="380" x2="30" y2="200" stroke-width="1.2"/>
+        <line x1="50" y1="380" x2="50" y2="220" stroke-width="1.2"/>
+        <line x1="30" y1="280" x2="50" y2="280"/><line x1="30" y1="320" x2="50" y2="320"/>
+        <path d="M50 260 Q80 240 100 250"/><path d="M50 300 Q75 280 90 295"/>
+      </g>
+    </svg>
+    <svg class="tr" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="#c9a96e" stroke-width="1">
+        <path d="M20 380 Q80 300 120 200 Q150 120 180 60" stroke-width="1.5"/>
+        <ellipse cx="180" cy="58" rx="18" ry="30" transform="rotate(-10 180 58)"/>
+        <ellipse cx="180" cy="58" rx="12" ry="24" transform="rotate(10 180 58)"/>
+        <ellipse cx="180" cy="58" rx="18" ry="28" transform="rotate(25 180 58)"/>
+        <ellipse cx="180" cy="58" rx="18" ry="28" transform="rotate(-25 180 58)"/>
+        <circle cx="100" cy="110" r="4" fill="#c9a96e" stroke="none"/>
+        <circle cx="90" cy="100" r="3" fill="#c9a96e" stroke="none"/>
+        <circle cx="112" cy="102" r="3.5" fill="#c9a96e" stroke="none"/>
+        <ellipse cx="60" cy="158" rx="12" ry="20" transform="rotate(-20 60 158)"/>
+        <ellipse cx="60" cy="158" rx="12" ry="18" transform="rotate(35 60 158)"/>
+        <path d="M120 200 Q160 230 140 270"/>
+        <ellipse cx="140" cy="270" rx="28" ry="14" transform="rotate(20 140 270)"/>
+        <line x1="30" y1="380" x2="30" y2="200" stroke-width="1.2"/>
+        <line x1="50" y1="380" x2="50" y2="220" stroke-width="1.2"/>
+        <line x1="30" y1="280" x2="50" y2="280"/>
+        <path d="M50 260 Q80 240 100 250"/>
+      </g>
+    </svg>
+    <svg class="bl" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="#c9a96e" stroke-width="1">
+        <path d="M20 380 Q80 300 120 200 Q150 120 180 60" stroke-width="1.5"/>
+        <ellipse cx="180" cy="58" rx="18" ry="30" transform="rotate(-10 180 58)"/>
+        <ellipse cx="180" cy="58" rx="18" ry="28" transform="rotate(25 180 58)"/>
+        <ellipse cx="180" cy="58" rx="18" ry="28" transform="rotate(-25 180 58)"/>
+        <ellipse cx="80" cy="300" rx="30" ry="15" transform="rotate(-30 80 300)"/>
+        <line x1="30" y1="380" x2="30" y2="200" stroke-width="1.2"/>
+        <line x1="50" y1="380" x2="50" y2="220" stroke-width="1.2"/>
+        <line x1="30" y1="320" x2="50" y2="320"/>
+        <path d="M50 260 Q80 240 100 250"/>
+      </g>
+    </svg>
+    <svg class="br" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="#c9a96e" stroke-width="1">
+        <path d="M20 380 Q80 300 120 200 Q150 120 180 60" stroke-width="1.5"/>
+        <ellipse cx="180" cy="58" rx="18" ry="30" transform="rotate(-10 180 58)"/>
+        <ellipse cx="180" cy="58" rx="18" ry="28" transform="rotate(25 180 58)"/>
+        <ellipse cx="180" cy="58" rx="18" ry="28" transform="rotate(-25 180 58)"/>
+        <line x1="30" y1="380" x2="30" y2="200" stroke-width="1.2"/>
+        <line x1="50" y1="380" x2="50" y2="220" stroke-width="1.2"/>
+        <line x1="30" y1="280" x2="50" y2="280"/>
+      </g>
+    </svg>
+    <svg class="center-glow" viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="300" cy="300" r="280" stroke="#c9a96e" stroke-width=".5"/>
+      <circle cx="300" cy="300" r="200" stroke="#c9a96e" stroke-width=".3"/>
+      <circle cx="300" cy="300" r="120" stroke="#c9a96e" stroke-width=".3"/>
+      <ellipse cx="300" cy="300" rx="60" ry="100" transform="rotate(0 300 300)" stroke="#c9a96e" stroke-width=".8"/>
+      <ellipse cx="300" cy="300" rx="60" ry="100" transform="rotate(45 300 300)" stroke="#c9a96e" stroke-width=".8"/>
+      <ellipse cx="300" cy="300" rx="60" ry="100" transform="rotate(90 300 300)" stroke="#c9a96e" stroke-width=".8"/>
+      <ellipse cx="300" cy="300" rx="60" ry="100" transform="rotate(135 300 300)" stroke="#c9a96e" stroke-width=".8"/>
+    </svg>
+  </div>
+  <div class="hero-radial"></div>
+  <div class="hero-content">
+    <div class="hero-tag">
+      <span data-lang="en">Vietnamese Café &amp; Restaurant · Hradec Králové</span>
+      <span data-lang="cs">Vietnamská kavárna &amp; restaurace · Hradec Králové</span>
+    </div>
+    <h1 class="hero-title">Cà Phê<br /><em>District HK</em></h1>
+    <p class="hero-sub">
+      <span data-lang="en">Authentic Vietnamese street food &amp; specialty coffee</span>
+      <span data-lang="cs">Autentické vietnamské street food &amp; speciální káva</span>
+    </p>
+    <div class="hero-badges">
+      <span class="badge"><span class="badge-dot"></span>4.9 ★ Google (657 <span data-lang="en">reviews</span><span data-lang="cs">recenzí</span>)</span>
+      <span class="badge"><span class="badge-dot"></span>200–300 Kč</span>
+      <span class="badge"><span class="badge-dot"></span>Opletalova 328/3</span>
+    </div>
+    <div class="hero-cta">
+      <button class="btn btn-gold" onclick="goTo('menu')">
+        <span data-lang="en">View Menu</span><span data-lang="cs">Zobrazit menu</span>
+      </button>
+      <button class="btn btn-outline" onclick="goTo('info')">
+        <span data-lang="en">Find Us</span><span data-lang="cs">Najdi nás</span>
+      </button>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span><span data-lang="en">Scroll</span><span data-lang="cs">Roluj</span></span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text">
+        <div class="section-label"><span data-lang="en">Our Story</span><span data-lang="cs">Náš příběh</span></div>
+        <h2 class="section-title">
+          <span data-lang="en">More than just a<br /><em>place to eat</em></span>
+          <span data-lang="cs">Víc než jen místo<br /><em>kde se najíst</em></span>
+        </h2>
+        <div class="divider"></div>
+        <p data-lang="en">Cà Phê District HK brings the warmth and vibrancy of Vietnamese street culture to the heart of Hradec Králové. Every bowl, roll and cup is made with fresh ingredients and a lot of love.</p>
+        <p data-lang="cs">Cà Phê District HK přináší teplo a energii vietnamské pouliční kultury do srdce Hradce Králové. Každá miska, závitek i šálek jsou připraveny z čerstvých surovin s láskou.</p>
+        <p data-lang="en">From steaming bowls of Phở to crispy spring rolls and Vietnamese drip coffee — this is food that nourishes, comforts and surprises.</p>
+        <p data-lang="cs">Od parních misek Phở přes křupavé závitky až po vietnamskou překapávanou kávu — jídlo, které nasytí, potěší a překvapí.</p>
+        <p data-lang="en">Whether you're stopping in for a quick lunch or settling in with friends over cocktails, we're glad you're here.</p>
+        <p data-lang="cs">Ať přijdete na rychlý oběd nebo posedět s přáteli u koktejlů — jsme rádi, že jste tady.</p>
+        <div class="about-stats">
+          <div class="stat"><span class="stat-number">4.9</span><span class="stat-label">Google rating</span></div>
+          <div class="stat"><span class="stat-number">657+</span><span class="stat-label"><span data-lang="en">Happy guests</span><span data-lang="cs">Spokojených hostů</span></span></div>
+          <div class="stat"><span class="stat-number">200–300</span><span class="stat-label">Kč <span data-lang="en">per dish</span><span data-lang="cs">za jídlo</span></span></div>
+          <div class="stat"><span class="stat-number">6×</span><span class="stat-label"><span data-lang="en">Days a week</span><span data-lang="cs">Dní v týdnu</span></span></div>
+        </div>
+      </div>
+      <div class="about-visual">
+        <div class="about-card">
+          <div class="about-card-icon">🍜</div>
+          <h4><span data-lang="en">Authentic Vietnamese</span><span data-lang="cs">Autentická vietnamská kuchyně</span></h4>
+          <p data-lang="en">Traditional recipes, fresh ingredients, honest flavours. From Phở to Bánh mì — street food as it should be.</p>
+          <p data-lang="cs">Tradiční recepty, čerstvé suroviny, poctivé chutě. Od Phở po Bánh mì — street food tak, jak má být.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon">☕</div>
+          <h4><span data-lang="en">Specialty Coffee</span><span data-lang="cs">Speciální káva</span></h4>
+          <p data-lang="en">Vietnamese drip coffee, espresso classics and house specials — including our signature District Cà phê with coconut and condensed milk.</p>
+          <p data-lang="cs">Vietnamská překapávaná káva, espresso klasiky i naše speciality — včetně signaturního District Cà phê s kokosem a kondenzovaným mlékem.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon">🌿</div>
+          <h4><span data-lang="en">Veggie &amp; Vegan Friendly</span><span data-lang="cs">Vegetariánská a veganská varianta</span></h4>
+          <p data-lang="en">Every dish has a plant-based version. We never compromise on flavour.</p>
+          <p data-lang="cs">Každé jídlo má rostlinnou variantu. Na chuti nikdy nešetříme.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="container">
+    <div class="section-label"><span data-lang="en">What We Serve</span><span data-lang="cs">Co nabízíme</span></div>
+    <h2 class="section-title"><span data-lang="en">Our <em>Menu</em></span><span data-lang="cs">Naše <em>Menu</em></span></h2>
+    <div class="divider"></div>
+    <div class="menu-tabs">
+      <button class="tab-btn active" onclick="switchTab(event,'food')"><span data-lang="en">Food</span><span data-lang="cs">Jídlo</span></button>
+      <button class="tab-btn" onclick="switchTab(event,'coffee')"><span data-lang="en">Coffee &amp; Tea</span><span data-lang="cs">Káva &amp; čaj</span></button>
+      <button class="tab-btn" onclick="switchTab(event,'drinks')"><span data-lang="en">Drinks</span><span data-lang="cs">Nápoje</span></button>
+      <button class="tab-btn" onclick="switchTab(event,'cocktails')">Cocktails</button>
+    </div>
+
+    <div class="tab-panel active" id="tab-food">
+      <div class="menu-category">
+        <div class="menu-category-title"><span data-lang="en">Fried Rolls</span><span data-lang="cs">Smažené závitky</span> <span style="font-size:.8rem;color:var(--muted);font-weight:300">2 pc</span></div>
+        <div class="menu-grid">
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Nem rán</div><div class="menu-item-desc" data-lang="en">Fried pork spring rolls, shiitake, wood ears, sweet &amp; sour sauce</div><div class="menu-item-desc" data-lang="cs">Smažené vepřové závitky, shiitake, dřevité houby, sladkokyselá omáčka</div></div><div class="menu-item-price">85 Kč</div></div>
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Nem rán chay <span class="tag-vegan">● Vegan</span></div><div class="menu-item-desc" data-lang="en">Fried tofu spring rolls, shiitake, wood ears, soy sauce</div><div class="menu-item-desc" data-lang="cs">Smažené tofu závitky, shiitake, dřevité houby, sójová omáčka</div></div><div class="menu-item-price">85 Kč</div></div>
+        </div>
+      </div>
+      <div class="menu-category">
+        <div class="menu-category-title"><span data-lang="en">Fresh Rolls</span><span data-lang="cs">Čerstvé závitky</span> <span style="font-size:.8rem;color:var(--muted);font-weight:300">2 pc</span></div>
+        <div class="menu-grid">
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Nem cuốn tôm</div><div class="menu-item-desc" data-lang="en">Fresh rolls with shrimps, eggs, vegetables, rice noodles, sesame</div><div class="menu-item-desc" data-lang="cs">Čerstvé závitky s krevetami, vajíčkem, zeleninou, rýžovými nudlemi, sezamem</div></div><div class="menu-item-price">90 Kč</div></div>
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Nem cuốn bó</div><div class="menu-item-desc" data-lang="en">Fresh rolls with beef, eggs, vegetables, rice noodles, sesame</div><div class="menu-item-desc" data-lang="cs">Čerstvé závitky s hovězím, vajíčkem, zeleninou, rýžovými nudlemi, sezamem</div></div><div class="menu-item-price">90 Kč</div></div>
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Nem cuốn gà</div><div class="menu-item-desc" data-lang="en">Fresh rolls with chicken, eggs, vegetables, rice noodles, sesame</div><div class="menu-item-desc" data-lang="cs">Čerstvé závitky s kuřecím masem, vajíčkem, zeleninou, rýžovými nudlemi</div></div><div class="menu-item-price">90 Kč</div></div>
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Nem cuốn chay <span class="tag-vegan">● Vegan</span></div><div class="menu-item-desc" data-lang="en">Fresh rolls with tofu, eggs, vegetables, rice noodles, soy sauce</div><div class="menu-item-desc" data-lang="cs">Čerstvé závitky s tofu, vajíčkem, zeleninou, rýžovými nudlemi, sójová omáčka</div></div><div class="menu-item-price">90 Kč</div></div>
+        </div>
+      </div>
+      <div class="menu-category">
+        <div class="menu-category-title"><span data-lang="en">Salads</span><span data-lang="cs">Saláty</span></div>
+        <div class="menu-grid">
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Nộm su hào 🌶</div><div class="menu-item-desc" data-lang="en">Kale salad, carrot, beef jerky, peanuts, roasted onion, lime</div><div class="menu-item-desc" data-lang="cs">Salát z kedlubny, mrkev, sušené hovězí, arašídy, restovaná cibule, limeta</div></div><div class="menu-item-price">120 Kč</div></div>
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Nộm tôm</div><div class="menu-item-desc" data-lang="en">Cucumber salad, carrot, shrimps, peanuts, roasted onion</div><div class="menu-item-desc" data-lang="cs">Okurková salát, mrkev, krevety, arašídy, restovaná cibule</div></div><div class="menu-item-price">125 Kč</div></div>
+        </div>
+      </div>
+      <div class="menu-category">
+        <div class="menu-category-title">Baguette's</div>
+        <div class="menu-grid">
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Bánh mì bò</div><div class="menu-item-desc" data-lang="en">Baguette with beef, vegetables, egg omelette, roasted onion, mayo sriracha</div><div class="menu-item-desc" data-lang="cs">Bageta s hovězím, zeleninou, vejcem, restovanou cibulí, mayo sriracha</div></div><div class="menu-item-price">140 Kč</div></div>
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Bánh mì thịt nướng</div><div class="menu-item-desc" data-lang="en">Baguette with grilled pork belly, vegetables, egg omelette, mayo sriracha</div><div class="menu-item-desc" data-lang="cs">Bageta s grilovaným vepřovým bůčkem, zeleninou, vejcem, mayo sriracha</div></div><div class="menu-item-price">140 Kč</div></div>
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Bánh mì chay <span class="tag-vegan">● Vegan</span></div><div class="menu-item-desc" data-lang="en">Baguette with tofu, tomato sauce, vegetables, roasted onion, vege mayo sriracha</div><div class="menu-item-desc" data-lang="cs">Bageta s tofu, rajčatovou omáčkou, zeleninou, restovanou cibulí</div></div><div class="menu-item-price">135 Kč</div></div>
+        </div>
+      </div>
+      <div class="menu-category">
+        <div class="menu-category-title"><span data-lang="en">Soups</span><span data-lang="cs">Polévky</span></div>
+        <div class="menu-category-note" data-lang="en">* All soups contain coriander, spring onion, red onion and mung sprouts</div>
+        <div class="menu-category-note" data-lang="cs">* Všechny polévky obsahují koriandr, jarní cibulku, červenou cibuli a fazolové klíčky</div>
+        <div class="menu-grid">
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Phở bò</div><div class="menu-item-desc" data-lang="en">Rich meat broth with beef and Phở noodles</div><div class="menu-item-desc" data-lang="cs">Poctivý masový vývar s hovězím a nudlemi Phở</div></div><div class="menu-item-price">180 Kč</div></div>
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Phở gà</div><div class="menu-item-desc" data-lang="en">Rich meat broth with chicken and Phở noodles</div><div class="menu-item-desc" data-lang="cs">Poctivý masový vývar s kuřecím a nudlemi Phở</div></div><div class="menu-item-price">170 Kč</div></div>
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Phở chay <span class="tag-vegan">● Vegan</span></div><div class="menu-item-desc" data-lang="en">Rich vegetable broth with tofu and Phở noodles</div><div class="menu-item-desc" data-lang="cs">Poctivý zeleninový vývar s tofu a nudlemi Phở</div></div><div class="menu-item-price">170 Kč</div></div>
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Bún tôm 🌶</div><div class="menu-item-desc" data-lang="en">Rich meat broth with shrimps and rice noodles</div><div class="menu-item-desc" data-lang="cs">Poctivý masový vývar s krevetami a rýžovými nudlemi</div></div><div class="menu-item-price">190 Kč</div></div>
+        </div>
+      </div>
+      <div class="menu-category">
+        <div class="menu-category-title"><span data-lang="en">Noodle Dishes</span><span data-lang="cs">Nudlová jídla</span></div>
+        <div class="menu-grid">
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Bún bò Nam Bộ</div><div class="menu-item-desc" data-lang="en">Rice noodles, beef, peanuts, onion, vegetables, sweet &amp; sour dressing</div><div class="menu-item-desc" data-lang="cs">Rýžové nudle s hovězím, arašídy, cibulí, zeleninou</div></div><div class="menu-item-price">180 Kč</div></div>
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Bún gà trộn</div><div class="menu-item-desc" data-lang="en">Rice noodles, chicken, peanuts, onion, vegetables</div><div class="menu-item-desc" data-lang="cs">Rýžové nudle s kuřecím, arašídy, cibulí, zeleninou</div></div><div class="menu-item-price">170 Kč</div></div>
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Bún chả</div><div class="menu-item-desc" data-lang="en">Rice noodles, grilled pork belly on lemon grass, sesame, vegetables</div><div class="menu-item-desc" data-lang="cs">Rýžové nudle s grilovaným vepřovým bůčkem na citrónové trávě, sezam</div></div><div class="menu-item-price">180 Kč</div></div>
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Bún nem</div><div class="menu-item-desc" data-lang="en">Rice noodles, 3 fried meat rolls, onion, vegetables</div><div class="menu-item-desc" data-lang="cs">Rýžové nudle se 3 smaženými masovými závitky, cibulí, zeleninou</div></div><div class="menu-item-price">175 Kč</div></div>
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Bún chay <span class="tag-vegan">● Vegan</span></div><div class="menu-item-desc" data-lang="en">Rice noodles, tofu, peanuts, onion, vegetables, soy sauce</div><div class="menu-item-desc" data-lang="cs">Rýžové nudle s tofu, arašídy, cibulí, zeleninou, sójová omáčka</div></div><div class="menu-item-price">170 Kč</div></div>
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Bún nem chay <span class="tag-vegan">● Vegan</span></div><div class="menu-item-desc" data-lang="en">Rice noodles, 3 fried vegan rolls, vegetables, onion, soy sauce</div><div class="menu-item-desc" data-lang="cs">Rýžové nudle se 3 veganskými závitky, zeleninou, cibulí</div></div><div class="menu-item-price">175 Kč</div></div>
+        </div>
+      </div>
+      <div class="menu-category">
+        <div class="menu-category-title">Red Curry 🌶</div>
+        <div class="menu-category-note" data-lang="en">Served with rice or noodles</div>
+        <div class="menu-category-note" data-lang="cs">Podáváno s rýží nebo nudlemi</div>
+        <div class="menu-grid">
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Kari gà</div><div class="menu-item-desc" data-lang="en">Curry paste, coconut milk, vegetables, chicken, onion</div><div class="menu-item-desc" data-lang="cs">Kari pasta, kokosové mléko, zelenina, kuřecí maso, cibule</div></div><div class="menu-item-price">190 Kč</div></div>
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Kari tôm</div><div class="menu-item-desc" data-lang="en">Curry paste, coconut milk, vegetables, shrimps, onion</div><div class="menu-item-desc" data-lang="cs">Kari pasta, kokosové mléko, zelenina, krevety, cibule</div></div><div class="menu-item-price">200 Kč</div></div>
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Kari đậu <span class="tag-vegan">● Vegan</span></div><div class="menu-item-desc" data-lang="en">Curry paste, coconut milk, vegetables, tofu, onion</div><div class="menu-item-desc" data-lang="cs">Kari pasta, kokosové mléko, zelenina, tofu, cibule</div></div><div class="menu-item-price">190 Kč</div></div>
+        </div>
+      </div>
+      <div class="menu-category">
+        <div class="menu-category-title"><span data-lang="en">Our Specialities</span><span data-lang="cs">Naše speciality</span></div>
+        <div class="menu-grid">
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Cơm bò đỗ</div><div class="menu-item-desc" data-lang="en">Beef, beans, onion, vegetables, rice, sweet &amp; sour dressing</div><div class="menu-item-desc" data-lang="cs">Hovězí, fazole, cibule, zelenina, rýže, sladkokyselý dresink</div></div><div class="menu-item-price">185 Kč</div></div>
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Thịt quay</div><div class="menu-item-desc" data-lang="en">Crispy pork belly, vegetables, sweet &amp; sour chilli garlic sauce, teriyaki, rice or noodles</div><div class="menu-item-desc" data-lang="cs">Křupavý vepřový bůček, zelenina, sladkokyselá chilli česnekova omáčka, teriyaki</div></div><div class="menu-item-price">190 Kč</div></div>
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Đậu phụ cà chua <span class="tag-vegan">● Vegan</span></div><div class="menu-item-desc" data-lang="en">Tofu, sweet &amp; sour tomato sauce, spring onion, coriander, rice or noodles</div><div class="menu-item-desc" data-lang="cs">Tofu, sladkokyselá rajčatová omáčka, jarní cibulka, koriandr, rýže nebo nudle</div></div><div class="menu-item-price">170 Kč</div></div>
+        </div>
+      </div>
+      <div class="menu-category">
+        <div class="menu-category-title">Sweet Spot</div>
+        <div class="menu-grid">
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Bánh rán</div><div class="menu-item-desc" data-lang="en">Vietnamese doughnuts filled with mung beans, sprinkled with sesame</div><div class="menu-item-desc" data-lang="cs">Vietnamské koblihy plněné mungo fazolemi, posypané sezamem</div></div><div class="menu-item-price">70 Kč</div></div>
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name"><span data-lang="en">Desserts</span><span data-lang="cs">Dezerty</span></div><div class="menu-item-desc" data-lang="en">Ask at the bar for today's selection</div><div class="menu-item-desc" data-lang="cs">Zeptejte se u baru na dnešní nabídku</div></div><div class="menu-item-price">—</div></div>
+        </div>
+        <div class="menu-sub-title">Extras</div>
+        <div class="menu-grid">
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name"><span data-lang="en">Extra rice</span><span data-lang="cs">Extra rýže</span></div></div><div class="menu-item-price">60 Kč</div></div>
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name"><span data-lang="en">Extra noodles</span><span data-lang="cs">Extra nudle</span></div></div><div class="menu-item-price">50 Kč</div></div>
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name"><span data-lang="en">Extra meat</span><span data-lang="cs">Extra maso</span></div></div><div class="menu-item-price">70 Kč</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="tab-coffee">
+      <div class="menu-category">
+        <div class="menu-category-title">Coffee</div>
+        <div class="menu-grid">
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Espresso</div></div><div class="menu-item-price">60 Kč</div></div>
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Espresso lungo</div></div><div class="menu-item-price">60 Kč</div></div>
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Double espresso</div></div><div class="menu-item-price">70 Kč</div></div>
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Cappuccino</div></div><div class="menu-item-price">75 Kč</div></div>
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Caffe latte</div></div><div class="menu-item-price">80 Kč</div></div>
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Flat white</div></div><div class="menu-item-price">90 Kč</div></div>
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Chai latte</div></div><div class="menu-item-price">90 Kč</div></div>
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Coconut milk</div><div class="menu-item-desc" data-lang="en">Add-on</div><div class="menu-item-desc" data-lang="cs">Příplatek</div></div><div class="menu-item-price">+15 Kč</div></div>
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Oat milk</div><div class="menu-item-desc" data-lang="en">Add-on</div><div class="menu-item-desc" data-lang="cs">Příplatek</div></div><div class="menu-item-price">+15 Kč</div></div>
+        </div>
+      </div>
+      <div class="menu-category">
+        <div class="menu-category-title"><span data-lang="en">Vietnamese Specials</span><span data-lang="cs">Vietnamské speciality</span></div>
+        <div class="menu-grid">
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Cà phê phin</div><div class="menu-item-desc" data-lang="en">Vietnamese drip coffee with condensed milk</div><div class="menu-item-desc" data-lang="cs">Vietnamská překapávaná káva s kondenzovaným mlékem</div></div><div class="menu-item-price">85 Kč</div></div>
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Cà phê phin đá</div><div class="menu-item-desc" data-lang="en">Iced Vietnamese drip coffee with condensed milk</div><div class="menu-item-desc" data-lang="cs">Ledová vietnamská překapávaná káva s kondenzovaným mlékem</div></div><div class="menu-item-price">85 Kč</div></div>
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">District Cà phê ⭐</div><div class="menu-item-desc" data-lang="en">Coffee with full fat milk, coconut and condensed milk — our signature</div><div class="menu-item-desc" data-lang="cs">Káva s plnotučným mlékem, kokosem a kondenzovaným mlékem — naše signatura</div></div><div class="menu-item-price">85 Kč</div></div>
+        </div>
+      </div>
+      <div class="menu-category">
+        <div class="menu-category-title">Tea <span style="font-size:.8rem;color:var(--muted);font-weight:300">1 teapot</span></div>
+        <div class="menu-grid">
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Jasmine tea</div></div><div class="menu-item-price">85 Kč</div></div>
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Vietnamese green tea</div></div><div class="menu-item-price">80 Kč</div></div>
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Fresh ginger tea</div></div><div class="menu-item-price">80 Kč</div></div>
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Fresh mint tea</div></div><div class="menu-item-price">80 Kč</div></div>
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Tea bag selection</div></div><div class="menu-item-price">60 Kč</div></div>
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Honey <span style="font-size:.75rem;color:var(--muted)">add-on</span></div></div><div class="menu-item-price">+5 Kč</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="tab-drinks">
+      <div class="menu-category">
+        <div class="menu-category-title"><span data-lang="en">Our Lemonades</span><span data-lang="cs">Naše limonády</span></div>
+        <div class="menu-grid">
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Passion Fruit</div></div><div class="menu-item-price">80 Kč</div></div>
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Mango</div></div><div class="menu-item-price">80 Kč</div></div>
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Raspberry</div></div><div class="menu-item-price">80 Kč</div></div>
+        </div>
+      </div>
+      <div class="menu-category">
+        <div class="menu-category-title"><span data-lang="en">Our Ice Tea</span><span data-lang="cs">Naše Ice Tea</span></div>
+        <div class="menu-grid">
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Peach</div></div><div class="menu-item-price">80 Kč</div></div>
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Mango</div></div><div class="menu-item-price">80 Kč</div></div>
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Lychee</div></div><div class="menu-item-price">80 Kč</div></div>
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Vietnamese green</div></div><div class="menu-item-price">80 Kč</div></div>
+        </div>
+      </div>
+      <div class="menu-category">
+        <div class="menu-category-title"><span data-lang="en">Beer</span><span data-lang="cs">Pivo</span> <span style="font-size:.8rem;color:var(--muted);font-weight:300">500 ml</span></div>
+        <div class="menu-grid">
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Bernard Lager 12°</div></div><div class="menu-item-price">65 Kč</div></div>
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Bernard Lager 11°</div></div><div class="menu-item-price">60 Kč</div></div>
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Bernard Non-Alc <span style="font-size:.75rem;color:var(--muted)">Plum, Grep</span></div></div><div class="menu-item-price">60 Kč</div></div>
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Bernard Free</div></div><div class="menu-item-price">60 Kč</div></div>
+        </div>
+      </div>
+      <div class="menu-category">
+        <div class="menu-category-title"><span data-lang="en">Wine</span><span data-lang="cs">Víno</span> <span style="font-size:.8rem;color:var(--muted);font-weight:300">1 dcl</span></div>
+        <div class="menu-grid">
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name"><span data-lang="en">White</span><span data-lang="cs">Bílé</span></div></div><div class="menu-item-price">45 Kč</div></div>
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Rosé</div></div><div class="menu-item-price">45 Kč</div></div>
+        </div>
+      </div>
+      <div class="menu-category">
+        <div class="menu-category-title">Cider <span style="font-size:.8rem;color:var(--muted);font-weight:300">330 ml</span></div>
+        <div class="menu-grid">
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Tátův sad cider</div><div class="menu-item-desc" data-lang="en">Semi-dry, dry</div><div class="menu-item-desc" data-lang="cs">Polosuché, suché</div></div><div class="menu-item-price">80 Kč</div></div>
+        </div>
+      </div>
+      <div class="menu-category">
+        <div class="menu-category-title"><span data-lang="en">Bottled</span><span data-lang="cs">Lahvové</span></div>
+        <div class="menu-grid">
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Coca-Cola <span style="font-size:.75rem;color:var(--muted)">330 ml</span></div></div><div class="menu-item-price">60 Kč</div></div>
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Coca-Cola Zero <span style="font-size:.75rem;color:var(--muted)">330 ml</span></div></div><div class="menu-item-price">60 Kč</div></div>
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Fanta <span style="font-size:.75rem;color:var(--muted)">330 ml</span></div></div><div class="menu-item-price">60 Kč</div></div>
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Sprite <span style="font-size:.75rem;color:var(--muted)">330 ml</span></div></div><div class="menu-item-price">60 Kč</div></div>
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Kinley <span style="font-size:.75rem;color:var(--muted)">250 ml · Tonic, Ginger Ale</span></div></div><div class="menu-item-price">60 Kč</div></div>
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Natura <span style="font-size:.75rem;color:var(--muted)">330 ml</span></div></div><div class="menu-item-price">45 Kč</div></div>
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Seicha-Matcha <span style="font-size:.75rem;color:var(--muted)">330 ml · Grapefruit, Lime, Yuzu</span></div></div><div class="menu-item-price">80 Kč</div></div>
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Fritz Kola <span style="font-size:.75rem;color:var(--muted)">330 ml</span></div></div><div class="menu-item-price">80 Kč</div></div>
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name"><span data-lang="en">Carafe of water</span><span data-lang="cs">Karafa vody</span> <span style="font-size:.75rem;color:var(--muted)">750 ml</span></div></div><div class="menu-item-price">35 Kč</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="tab-cocktails">
+      <div class="menu-category">
+        <div class="menu-category-title">Cocktails</div>
+        <div class="menu-grid">
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Sunset</div><div class="menu-item-desc">Tequila, cointreau, lime, strawberry purée, mint</div></div><div class="menu-item-price">155 Kč</div></div>
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Dragon Cosmopolitan</div><div class="menu-item-desc">Vodka, cointreau, lime, dragonfruit purée, cranberry juice</div></div><div class="menu-item-price">155 Kč</div></div>
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Mango Mojito</div><div class="menu-item-desc">Rum, mint, lime, cane sugar, mango purée, soda</div></div><div class="menu-item-price">150 Kč</div></div>
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Espresso Martini</div><div class="menu-item-desc">Vodka, Kahlúa, cane sugar, espresso</div></div><div class="menu-item-price">160 Kč</div></div>
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Lychee G&amp;T</div><div class="menu-item-desc">Gin, tonic, lychee purée, lime</div></div><div class="menu-item-price">150 Kč</div></div>
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Passion Fruit G&amp;T</div><div class="menu-item-desc">Gin, tonic, passionfruit purée, lime</div></div><div class="menu-item-price">150 Kč</div></div>
+          <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Yuzu G&amp;T</div><div class="menu-item-desc">Gin, tonic, yuzu purée, lime</div></div><div class="menu-item-price">150 Kč</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="atmosphere">
+  <div class="container">
+    <div class="section-label"><span data-lang="en">The Experience</span><span data-lang="cs">Zážitek</span></div>
+    <h2 class="section-title"><span data-lang="en">Come for the food,<br /><em>stay for the vibe</em></span><span data-lang="cs">Přijďte pro jídlo,<br /><em>zůstaňte pro atmosféru</em></span></h2>
+    <div class="divider"></div>
+    <div class="atm-grid">
+      <div class="atm-card"><div class="atm-icon">🏮</div><h4><span data-lang="en">Warm Interiors</span><span data-lang="cs">Teplý interiér</span></h4><p data-lang="en">Intimate, beautifully designed space with natural materials and warm lighting.</p><p data-lang="cs">Intimní, krásně navržený prostor s přírodními materiály a teplým osvětlením.</p></div>
+      <div class="atm-card"><div class="atm-icon">🌿</div><h4><span data-lang="en">Fresh Every Day</span><span data-lang="cs">Každý den čerstvé</span></h4><p data-lang="en">Ingredients sourced fresh daily. Every bowl cooked to order. Honest Vietnamese flavours.</p><p data-lang="cs">Suroviny denně čerstvé. Každá miska vařená na objednávku. Poctivé vietnamské chutě.</p></div>
+      <div class="atm-card"><div class="atm-icon">🫶</div><h4><span data-lang="en">Everyone Welcome</span><span data-lang="cs">Vítáni jsou všichni</span></h4><p data-lang="en">Vegans, meat lovers, solo diners, groups — there's something for everyone.</p><p data-lang="cs">Vegani, milovníci masa, jednotlivci i skupiny — na menu si přijde každý.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="info">
+  <div class="container">
+    <div class="section-label"><span data-lang="en">Find Us</span><span data-lang="cs">Najdi nás</span></div>
+    <h2 class="section-title"><span data-lang="en">Visit <em>Us</em></span><span data-lang="cs">Navštivte <em>nás</em></span></h2>
+    <div class="divider"></div>
+    <div class="info-grid">
+      <div>
+        <ul class="hours-list">
+          <li><span class="hours-day"><span data-lang="en">Monday</span><span data-lang="cs">Pondělí</span></span><span class="hours-time">10:00 – 21:00</span></li>
+          <li><span class="hours-day"><span data-lang="en">Tuesday</span><span data-lang="cs">Úterý</span></span><span class="hours-time">10:00 – 21:00</span></li>
+          <li><span class="hours-day"><span data-lang="en">Wednesday</span><span data-lang="cs">Středa</span></span><span class="hours-time">10:00 – 21:00</span></li>
+          <li><span class="hours-day"><span data-lang="en">Thursday</span><span data-lang="cs">Čtvrtek</span></span><span class="hours-time">10:00 – 21:00</span></li>
+          <li><span class="hours-day"><span data-lang="en">Friday</span><span data-lang="cs">Pátek</span></span><span class="hours-time">10:00 – 21:00</span></li>
+          <li><span class="hours-day"><span data-lang="en">Saturday</span><span data-lang="cs">Sobota</span></span><span class="hours-time">11:00 – 20:00</span></li>
+          <li><span class="hours-day"><span data-lang="en">Sunday</span><span data-lang="cs">Neděle</span></span><span class="hours-time hours-closed"><span data-lang="en">Closed</span><span data-lang="cs">Zavřeno</span></span></li>
+        </ul>
+        <p style="color:var(--muted);font-size:.8rem;margin-top:1rem"><span data-lang="en">Payment at the bar · All dishes contain coriander</span><span data-lang="cs">Platba u baru · Všechna jídla obsahují koriandr</span></p>
+      </div>
+      <div>
+        <div class="info-detail"><div class="info-icon">📍</div><div class="info-detail-text"><strong><span data-lang="en">Address</span><span data-lang="cs">Adresa</span></strong>Opletalova 328/3<br />500 02 Hradec Králové</div></div>
+        <div class="info-detail"><div class="info-icon">📞</div><div class="info-detail-text"><strong><span data-lang="en">Phone</span><span data-lang="cs">Telefon</span></strong><a href="tel:+420724293197" style="color:var(--muted);text-decoration:none">724 293 197</a></div></div>
+        <div class="info-detail"><div class="info-icon">⭐</div><div class="info-detail-text"><strong><span data-lang="en">Rating</span><span data-lang="cs">Hodnocení</span></strong>4.9 / 5 — 657 Google <span data-lang="en">reviews</span><span data-lang="cs">recenzí</span></div></div>
+        <div class="social-links">
+          <a class="social-link" href="https://fb.com/caphe.district" target="_blank">Facebook</a>
+          <a class="social-link" href="https://instagram.com/caphe_district" target="_blank">Instagram</a>
+        </div>
+        <div class="map-box">
+          <span style="font-size:2rem">🗺</span>
+          <span style="font-size:.85rem">Opletalova 328/3, Hradec Králové</span>
+          <a href="https://maps.google.com/?q=Opletalova+328/3,+Hradec+Králové" target="_blank"><span data-lang="en">Open in Google Maps →</span><span data-lang="cs">Otevřít v Google Maps →</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Cà Phê District HK</div>
+  <div class="footer-sub"><span data-lang="en">Vietnamese Café &amp; Restaurant · Hradec Králové</span><span data-lang="cs">Vietnamská kavárna &amp; restaurace · Hradec Králové</span></div>
+  <div class="footer-links">
+    <a onclick="goTo('about')"><span data-lang="en">About</span><span data-lang="cs">O nás</span></a>
+    <a onclick="goTo('menu')">Menu</a>
+    <a onclick="goTo('atmosphere')"><span data-lang="en">Atmosphere</span><span data-lang="cs">Atmosféra</span></a>
+    <a onclick="goTo('info')"><span data-lang="en">Visit Us</span><span data-lang="cs">Najdi nás</span></a>
+  </div>
+  <div class="footer-copy">© 2025 Cà Phê District HK · <span data-lang="en">Allergen info available from staff on request</span><span data-lang="cs">Informace o alergenech poskytne personál na vyžádání</span></div>
+</footer>
+
+<script>
+  function goTo(id) {
+    document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function setLang(lang, btn) {
+    document.body.className = 'lang-' + lang;
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  function switchTab(e, id) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    let btn = e.target;
+    while (btn && btn.tagName !== 'BUTTON') btn = btn.parentElement;
+    if (btn) btn.classList.add('active');
+    document.getElementById('tab-' + id).classList.add('active');
+  }
+
+  const hero = document.getElementById('hero');
+  for (let i = 0; i < 12; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    const size = 4 + Math.random() * 8;
+    p.style.cssText = `width:${size}px;height:${size*1.6}px;left:${Math.random()*100}%;bottom:-10%;animation-duration:${12+Math.random()*18}s;animation-delay:${Math.random()*15}s;`;
+    hero.appendChild(p);
+  }
+</script>
+</body>
+</html>
